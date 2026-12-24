@@ -1,0 +1,16 @@
+# Optional fields: selected, topics (keys from pub_types.yml), abstract, bibtex,
+# and link.project / link.pdf / link.demo. See README.md for the full schema.
+# - title: XXX
+#   venue:
+#     name: arXiv
+#   year: 2025
+#   authors: <strong>Ronghao Lin<sup>*</sup></strong>
+#   selected: true
+#   topics: [affective]
+#   abstract: ...
+#   link:
+#     paper: https://arxiv.org/abs/XXX
+#     code: https://github.com/XXX
+#     project: ...
+#     pdf: ...
+#     demo: ...

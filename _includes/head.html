@@ -1,0 +1,90 @@
+{%- assign p = site.data.pi.first -%}
+{%- assign page_title = page.title | default: site.title -%}
+{%- assign page_description = page.description | default: page.excerpt | default: site.description -%}
+{%- assign canonical = page.url | absolute_url -%}
+{%- capture sameas -%}{%- if p.github %}{{ p.github }}|{% endif -%}{%- if p.googlescholar %}{{ p.googlescholar }}|{% endif -%}{%- if p.dblp %}{{ p.dblp }}|{% endif -%}{%- if p.semanticscholar %}{{ p.semanticscholar }}|{% endif -%}{%- if p.researchgate %}{{ p.researchgate }}|{% endif -%}{%- if p.linkedin %}{{ p.linkedin }}|{% endif -%}{%- endcapture -%}
+{%- assign sameas_arr = sameas | split: "|" -%}
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ page_description | strip_html | strip_newlines | truncate: 180 | escape }}">
+  <meta name="author" content="{{ site.title | escape }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ canonical }}">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | strip_html | strip_newlines | truncate: 180 | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ '/assets/og-card.png' | absolute_url }}">
+  <meta property="og:image:alt" content="Ronghao Lin — academic homepage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ page_description | strip_html | strip_newlines | truncate: 180 | escape }}">
+  <meta name="twitter:image" content="{{ '/assets/og-card.png' | absolute_url }}">
+
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,700&display=swap">
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+
+  <!-- Set the theme before first paint to avoid a flash of the wrong palette. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('rh-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <script defer src="{{ '/js/site.js' | relative_url }}"></script>
+  <script>
+    // Busuanzi counts per hostname. Load it only on the real domain so local
+    // previews never display the shared (and meaningless) "localhost" counter.
+    if (location.hostname === 'rh-lin.github.io') {
+      var bs = document.createElement('script');
+      bs.async = true;
+      bs.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+      document.head.appendChild(bs);
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "{{ '/' | absolute_url }}#person",
+          "name": "{{ p.name | escape }}",
+          "jobTitle": "Hundred Talents Assistant Professor",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Shenzhen University" },
+          "email": "mailto:{{ p.email1 }}",
+          "url": "{{ '/' | absolute_url }}",
+          "sameAs": {{ sameas_arr | jsonify }},
+          "knowsAbout": ["Multimodal Understanding and Generation", "Affective Computing", "Trustworthy Multimodal Learning", "Multimodal Empathetic Response", "Video Understanding", "World Model"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{ '/' | absolute_url }}#website",
+          "url": "{{ '/' | absolute_url }}",
+          "name": "{{ site.title | escape }} — Academic Homepage",
+          "description": {{ site.description | jsonify }},
+          "inLanguage": "en",
+          "publisher": { "@id": "{{ '/' | absolute_url }}#person" }
+        }
+      ]
+    }
+  </script>
+
+  {%- if jekyll.environment == 'production' -%}{% include analytics.html %}{%- endif -%}
+</head>

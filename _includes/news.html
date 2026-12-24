@@ -1,0 +1,12 @@
+<section class="aside-block aside-card" aria-labelledby="news-heading">
+  <h2 class="aside-title" id="news-heading">News</h2>
+  <ul class="news-list">
+    {%- for article in site.data.news limit: 7 -%}
+    <li>
+      <span class="news-date">{{ article.date }}</span>
+      <div class="news-text">{{ article.headline | markdownify }}</div>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <a class="aside-link" href="{{ '/news' | relative_url }}">All news <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+</section>

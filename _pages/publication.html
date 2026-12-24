@@ -1,0 +1,65 @@
+---
+title: "Publications | Ronghao Lin"
+layout: textlayout
+description: "Selected and complete publications by Ronghao Lin on multimodal affective computing, trustworthy multimodal learning, empathetic response and video understanding."
+permalink: /publication
+---
+{%- assign types = site.data.pub_types.types -%}
+{%- assign total = 0 -%}
+{%- assign selected_count = 0 -%}
+{%- for t in types -%}
+{%- assign list = site.data[t.file] -%}
+{%- if list -%}
+{%- assign total = total | plus: list.size -%}
+{%- for p in list -%}{%- if p.selected -%}{%- assign selected_count = selected_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- endfor -%}
+
+<h1 class="page-title">Publications</h1>
+<p class="page-lede"> <code>#</code> denotes equal contribution, <code>*</code> denotes correspondence author. Newest can be found in <a href="https://scholar.google.com/citations?user=xm6apUEAAAAJ">Google Scholar</a>.</p>
+
+<div class="pub-toolbar">
+  <div class="pub-tabs" role="group" aria-label="Publication set">
+    <button type="button" class="pub-tab" data-view="selected" aria-pressed="false">Selected <span class="tab-count">{{ selected_count }}</span></button>
+    <button type="button" class="pub-tab" data-view="all" aria-pressed="true">All publications <span class="tab-count">{{ total }}</span></button>
+  </div>
+  <span class="pub-count" data-pub-count aria-live="polite">Showing {{ total }} of {{ total }}</span>
+</div>
+
+<div class="pub-filters" aria-label="Filter publications">
+  <fieldset class="filter-group" data-filter-group="year">
+    <legend>Year</legend>
+    <button type="button" class="filter-chip is-active" data-filter="year" data-value="all" aria-pressed="true">All</button>
+  </fieldset>
+  <fieldset class="filter-group" data-filter-group="topic">
+    <legend>Topic</legend>
+    <button type="button" class="filter-chip is-active" data-filter="topic" data-value="all" aria-pressed="true">All</button>
+    {%- for topic in site.data.pub_types.topics %}
+    <button type="button" class="filter-chip" data-filter="topic" data-value="{{ topic.key }}" aria-pressed="false">{{ topic.label }}</button>
+    {%- endfor %}
+  </fieldset>
+  <fieldset class="filter-group" data-filter-group="type">
+    <legend>Type</legend>
+    <button type="button" class="filter-chip is-active" data-filter="type" data-value="all" aria-pressed="true">All</button>
+    {%- for t in types %}
+    <button type="button" class="filter-chip" data-filter="type" data-value="{{ t.key }}" aria-pressed="false">{{ t.label }}</button>
+    {%- endfor %}
+  </fieldset>
+</div>
+
+<!-- See full publications in [\[Google Scholar\]](https://scholar.google.com/citations?user=YGDX46AAAAAJ). <br> -->
+
+{%- for t in types %}
+{%- assign list = site.data[t.file] %}
+{%- if list and list.size > 0 %}
+<section class="pub-group" id="{{ t.key }}" data-type-group="{{ t.key }}" aria-labelledby="heading-{{ t.key }}">
+  <h2 class="pub-group-title" id="heading-{{ t.key }}">{{ t.label }} <span class="pub-group-count">{{ list.size }}</span></h2>
+  <ol class="pub-list">
+    {%- for pub in list %}{%- assign cat_key = t.key -%}{%- assign cat_label = t.label -%}{% include pub-item.html pub=pub pub_type=cat_key pub_type_label=cat_label %}{%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+{%- endfor %}
+
+<p class="pub-empty" hidden>No publications match the current filters.</p>
+<p class="rule-note">The blue rule marks selected publications. Use <code>details</code> for venue metadata and BibTeX, or <code>bibtex</code> to copy an entry directly.</p>

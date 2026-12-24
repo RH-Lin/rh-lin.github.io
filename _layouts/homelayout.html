@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<main id="main" class="layout layout-home">
+  <aside class="profile-col" aria-label="Profile and contact">{% include profile.html %}</aside>
+  <div class="content-col">{{ content }}</div>
+  <aside class="aside-col" aria-label="News and site information">
+    {% include news.html %}
+    {% include visits.html %}
+  </aside>
+</main>

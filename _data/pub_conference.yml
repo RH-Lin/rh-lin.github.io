@@ -1,0 +1,68 @@
+# <sup>#</sup>: Equal contribution
+# <sup>*</sup>: Corresponding author
+# `selected`: shown in the Selected Publications view.
+# `topics`: keys from _data/pub_types.yml.
+# Optional per-entry fields: abstract, bibtex, and link.project / link.pdf / link.demo.
+
+- title: "CyIN: Cyclic Informative Latent Space for Bridging Complete and Incomplete Multimodal Learning"
+  venue:
+    name: NeurIPS
+    note: #
+  year: 2025
+  authors: <strong>Ronghao Lin</strong>, Qiaolin He, Sijie Mai, Ying Zeng, Aolin Xiong, Li Huang, Yap-Peng Tan, Haifeng Hu<sup>*</sup>
+  highlight: # Oral, Highlight
+  selected: true
+  topics: [trustworthy]
+  link:
+    paper: https://neurips.cc/virtual/2025/loc/san-diego/poster/116824
+    code: https://github.com/RH-Lin/CyIN
+
+- title: "E3RG: Building Explicit Emotion-driven Empathetic Response Generation System with Multimodal Large Language Model"
+  venue:
+    name: ACM MM
+    note: Grand Challenge
+  year: 2025
+  authors: <strong>Ronghao Lin</strong>, Shuai Shen, Weipeng Hu, Qiaolin He, Aolin Xiong, Li Huang, Haifeng Hu<sup>*</sup>, Yap-Peng Tan
+  highlight: Oral #, Highlight
+  selected: true
+  topics: [generation, interaction]
+  link:
+    paper: #
+    code: https://github.com/RH-Lin/E3RG
+
+- title: "Multi-source Multimodal Progressive Domain Adaption for Audio-Visual Deception Detection"
+  venue:
+    name: ACM MM
+    note: SVC Workshop
+  year: 2025
+  authors: <strong>Ronghao Lin</strong>, Sijie Mai, Ying Zeng, Qiaolin He, Aolin Xiong, Haifeng Hu<sup>*</sup>
+  highlight: Oral #, Highlight
+  selected: true
+  topics: [continual]
+  link:
+    paper: #
+    code: https://github.com/RH-Lin/MMPDA
+
+- title: "Multimodal Contrastive Learning via Uni-Modal Coding and Cross-Modal Prediction for Multimodal Sentiment Analysis"
+  venue:
+    name: EMNLP
+    note: Findings
+  year: 2022
+  authors: <strong>Ronghao Lin</strong>, Haifeng Hu<sup>*</sup>
+  highlight: # Oral, Highlight
+  topics: [affective]
+  link:
+    paper: https://aclanthology.org/2022.findings-emnlp.36/
+    code: #
+
+- title: "Diff-LMM: Diffusion Teacher-Guided Spatio-Temporal Perception for Video Large Multimodal Models"
+  venue:
+    name: IJCAI
+    note: #
+  year: 2025
+  authors: Jisheng Dang, Ligen Chen, Jingze Wu, <strong>Ronghao Lin</strong>, Bimei Wang, Yun Wang, Liting Wang, Nannan Zhu, Teng Wang
+  highlight: # Oral, Highlight
+  topics: [general]
+  link:
+    paper: https://www.ijcai.org/proceedings/2025/98
+    code: #

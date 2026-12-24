@@ -1,0 +1,25 @@
+# Optional fields: selected, topics, abstract, bibtex, and link.project / link.pdf / link.demo.
+# - title: "AAAA"
+#   venue:
+#     name: NeurIPS
+#   year: 2025
+#   authors: A, B
+#   highlight: Spotlight
+#   selected: true
+#   topics: [trustworthy]
+#   link:
+#     paper: https://arxiv.org/
+#     code: https://github.com/RH-Lin
+
+- title: "MissMAC-Bench: Building Solid Benchmark for Missing Modality Issue in Robust Multimodal Affective Computing"
+  venue:
+    name: EMNLP
+    note: Findings
+  year: 2026
+  authors: <strong>Ronghao Lin</strong>, Honghao Lu, Ruixing Wu, Aolin Xiong, Qinggong Chu, Qiaolin He, Sijie Mai, Haifeng Hu<sup>*</sup>
+  highlight: # Oral, Highlight
+  selected: true
+  topics: [trustworthy, affective]
+  link:
+    paper: https://aclanthology.org/2026.findings-emnlp.978/
+    code: https://github.com/RH-Lin/MissMAC-Bench

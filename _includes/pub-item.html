@@ -1,0 +1,63 @@
+{%- comment -%}
+  One publication entry. Parameters: pub (data object), pub_type (category key),
+  pub_type_label (human label). All content comes from _data/pub_*.yml.
+{%- endcomment -%}
+{%- assign pub = include.pub | default: pub -%}
+{%- assign pub_type = include.pub_type -%}
+{%- assign pub_type_label = include.pub_type_label -%}
+{%- assign v = pub.venue -%}
+{%- assign l = pub.link -%}
+{%- assign venue_name = v.short | default: v.name | default: v.full -%}
+{%- assign venue_full = v.full | default: v.name -%}
+{%- assign topic_str = pub.topics | join: " " -%}
+<li class="pub"
+    id="pub-{{ pub.title | slugify | truncate: 46, '' }}"
+    data-title="{{ pub.title | escape }}"
+    data-year="{{ pub.year }}"
+    data-type="{{ pub_type }}"
+    data-venue="{{ venue_name | escape }}"
+    data-venue-full="{{ venue_full | escape }}"
+    data-venue-note="{{ v.note | escape }}"
+    data-type-label="{{ pub_type_label | escape }}"
+    data-topics="{{ topic_str | escape }}"
+    data-url="{{ l.paper | escape }}"
+    data-selected="{% if pub.selected %}true{% else %}false{% endif %}">
+  <div class="pub-body">
+    <h3 class="pub-title">{% if l.paper %}<a href="{{ l.paper }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}{% if pub.highlight %}<span class="pub-flag">{{ pub.highlight }}</span>{% endif %}</h3>
+    <p class="pub-authors">{{ pub.authors }}</p>
+    <p class="pub-meta">
+      <span class="pub-venue">{{ venue_name }}</span>
+      {%- if v.full and v.short %}<span class="pub-venue-full">{{ v.full }}</span>{% endif %}
+      {%- if v.note %}<span class="pub-note">{{ v.note }}</span>{% endif %}
+    </p>
+    <div class="pub-links">
+      {%- if l.paper %}<a class="pub-link" href="{{ l.paper }}" target="_blank" rel="noopener noreferrer" aria-label="Paper: {{ pub.title | escape }}">paper <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}
+      {%- if l.pdf %}<a class="pub-link" href="{{ l.pdf }}" target="_blank" rel="noopener noreferrer">pdf <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></a>{% endif %}
+      {%- if l.code %}<a class="pub-link" href="{{ l.code }}" target="_blank" rel="noopener noreferrer">code <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></a>{% endif %}
+      {%- if l.project %}<a class="pub-link" href="{{ l.project }}" target="_blank" rel="noopener noreferrer">project <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></a>{% endif %}
+      {%- if l.demo %}<a class="pub-link" href="{{ l.demo }}" target="_blank" rel="noopener noreferrer">demo <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></a>{% endif %}
+      {%- if pub.promote %}<a class="pub-link" href="{{ pub.promote.link }}" target="_blank" rel="noopener noreferrer">{{ pub.promote.name }} <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}
+      {%- if l.bibtex %}<a class="pub-link" href="{{ l.bibtex }}" target="_blank" rel="noopener noreferrer">bibtex <svg class="icon" aria-hidden="true"><use href="#i-braces"></use></svg></a>{% endif %}
+      <button type="button" class="pub-action" data-pub-details aria-expanded="false" aria-label="Show details and BibTeX for this paper"><span class="action-label">details</span> <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+      <button type="button" class="pub-action" data-copy-bibtex aria-label="Copy BibTeX for this paper"><svg class="icon" aria-hidden="true"><use href="#i-braces"></use></svg> <span class="action-label">bibtex</span></button>
+    </div>
+  </div>
+  <div class="pub-year-side" aria-hidden="true">{{ pub.year }}</div>
+  <div class="pub-detail" hidden>
+    {%- if pub.abstract %}
+    <p class="pub-detail-title">Abstract</p>
+    <p class="pub-abstract">{{ pub.abstract }}</p>
+    {%- endif %}
+    <dl class="pub-facts">
+      <dt>Venue</dt><dd>{{ venue_full | default: venue_name }}{% if v.short and v.full %} ({{ v.short }}){% endif %}{% if v.note %} · {{ v.note }}{% endif %}</dd>
+      <dt>Year</dt><dd>{{ pub.year }}</dd>
+      <dt>Type</dt><dd>{{ pub_type_label }}</dd>
+    </dl>
+    <div class="bibtex-box">
+      <p class="pub-detail-title">BibTeX</p>
+      <pre><code class="bibtex-code"></code></pre>
+      <button type="button" class="copy-bibtex"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> <span class="action-label">Copy BibTeX</span></button>
+    </div>
+  </div>
+  {%- if pub.bibtex %}<script type="text/plain" class="bibtex-override">{{ pub.bibtex }}</script>{% endif %}
+</li>

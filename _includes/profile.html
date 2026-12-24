@@ -1,0 +1,32 @@
+{%- assign p = site.data.pi.first -%}
+{%- assign socials = "github|i-github|Github,googlescholar|i-scholar|Google Scholar,semanticscholar|i-semanticscholar|Semantic Scholar,researchgate|i-researchgate|ResearchGate,dblp|i-dblp|DBLP,linkedin|i-linkedin|LinkedIn,twitter|i-x|Twitter,cv|i-book|CV" | split: "," -%}
+<div class="profile">
+  <div class="profile-head">
+    <picture>
+      {%- if p.photo_webp %}<source srcset="{{ '/assets/pi_imgs/' | append: p.photo_webp | relative_url }}" type="image/webp">{%- endif %}
+      <img class="portrait" src="{{ '/assets/pi_imgs/' | append: p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="160" height="160" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="profile-id">
+      <p class="profile-name">{{ p.name }}</p>
+      <p class="profile-role">{{ p.identity }}</p>
+    </div>
+  </div>
+
+  <ul class="profile-meta">
+    {%- if p.location %}<li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>{{ p.location }}</span></li>{% endif %}
+    {%- if p.university %}<li><svg class="icon" aria-hidden="true"><use href="#i-uni"></use></svg><span>{{ p.university }}</span></li>{% endif %}
+    {%- if p.email1 %}<li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:{{ p.email1 }}">Email</a><span class="profile-email-hint">{{ p.email1 }}</span></li>{% endif %}
+    {%- if p.email2 %}<li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:{{ p.email2 }}">Email (2)</a></li>{% endif %}
+  </ul>
+
+  <ul class="social-list">
+    {%- for s in socials -%}
+    {%- assign parts = s | split: "|" -%}
+    {%- assign key = parts[0] -%}
+    {%- assign url = p[key] -%}
+    {%- if url and url != '' -%}
+    <li><a href="{{ url }}"{% if key != 'cv' %} rel="me noopener" target="_blank"{% endif %}><svg class="icon" aria-hidden="true"><use href="#{{ parts[1] }}"></use></svg><span>{{ parts[2] }}</span></a></li>
+    {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>

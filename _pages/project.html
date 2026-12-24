@@ -1,0 +1,29 @@
+---
+title: "Projects | Ronghao Lin"
+layout: textlayout
+description: "Research projects participated in or led by Ronghao Lin, from multimodal generation to autonomous driving and physics."
+permalink: /project
+---
+
+<h1 class="page-title">Participated / Led Project</h1>
+
+<ul class="project-list">
+{%- for proj in site.data.project %}
+  <li class="project">
+    {%- if proj.photo %}
+    <div class="project-figure">
+      <picture>
+        {%- if proj.photo.optimized %}<source srcset="{{ '/assets/project_imgs/' | append: proj.photo.optimized | relative_url }}" type="image/webp">{%- endif %}
+        <img src="{{ '/assets/project_imgs/' | append: proj.photo.name | relative_url }}" alt="Figure for {{ proj.title | escape }}" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    {%- endif %}
+    <div class="project-body">
+      <p class="project-topic">{{ proj.topic }}</p>
+      <h2 class="project-title">{{ proj.title }}{% if proj.link %} <a href="{{ proj.link }}" target="_blank" rel="noopener noreferrer" aria-label="Project link: {{ proj.title | escape }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}</h2>
+      <p class="project-meta"><span>Leader: {{ proj.leader }}</span><span>Time: {{ proj.time }}</span></p>
+      <p class="project-desc">{{ proj.desc }}</p>
+    </div>
+  </li>
+{%- endfor %}
+</ul>

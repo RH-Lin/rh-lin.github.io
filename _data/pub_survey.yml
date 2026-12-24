@@ -1,0 +1,11 @@
+# Optional fields: selected, topics, abstract, bibtex, and link.project / link.pdf / link.demo.
+# - title: "A Comprehensive Survey"
+#   venue:
+#     name: arXiv
+#   year: 2025
+#   authors: <strong>Ronghao Lin<sup>*</sup></strong>
+#   selected: true
+#   topics: [affective]
+#   link:
+#     paper: https://arxiv.org/abs/XXX
+#     code: https://github.com/XXX

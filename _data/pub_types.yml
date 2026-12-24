@@ -1,0 +1,40 @@
+# Publication taxonomy. Each `file` maps to a YAML file in _data/.
+# Types are rendered (groups, filter chips, jump links) in the order below.
+# Add a category or a research topic here and the publication page picks it up.
+types:
+  - key: conference
+    label: Conference
+    file: pub_conference
+  - key: journal
+    label: Journal
+    file: pub_journal
+  - key: preprint
+    label: Preprint
+    file: pub_preprint
+  - key: survey
+    label: Survey
+    file: pub_survey
+  - key: benchmark
+    label: Benchmark
+    file: pub_benchmark
+  - key: other
+    label: Others (Tutorials, Books)
+    file: pub_other
+
+topics:
+  - key: affective
+    label: Affective Computing
+  - key: cognitive
+    label: Cognitive Reasoning
+  - key: trustworthy
+    label: Trustworthy
+  - key: interaction
+    label: Interaction
+  - key: generation
+    label: Generation
+  - key: continual
+    label: Continual
+  - key: retrieval
+    label: Retrieval
+  - key: general
+    label: General

@@ -1,0 +1,40 @@
+<!-- {%- assign nav_items = "Home:/,Research:/research,Publication:/publication,Project:/project,Service:/service,Award:/award,Teaching:/teaching," | split: "," -%} -->
+ {%- assign nav_items = "Home:/,Publication:/publication,Project:/project,Service:/service,Award:/award,Teaching:/teaching," | split: "," -%}
+{%- assign more_items = "News:/news,Miscellaneous:/misc" | split: "," -%}
+{%- assign cur = page.url | remove: 'index.html' | remove: '.html' -%}
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Ronghao Lin — home"><span class="brand-mark">RH</span> Lin</a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {%- for item in nav_items -%}
+        {%- assign parts = item | split: ":" -%}
+        <li><a href="{{ parts[1] | relative_url }}" data-nav-path="{{ parts[1] }}"{% if cur == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a></li>
+        {%- endfor -%}
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-menu">
+            More <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+          <ul class="nav-more-menu" id="nav-more-menu" hidden>
+            {%- for item in more_items -%}
+            {%- assign parts = item | split: ":" -%}
+            <li><a href="{{ parts[1] | relative_url }}" data-nav-path="{{ parts[1] }}"{% if cur == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle light / dark mode">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      </button>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
