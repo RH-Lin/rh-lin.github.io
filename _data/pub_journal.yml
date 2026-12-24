@@ -34,7 +34,6 @@
     short: MIR
   year: 2025
   authors: <strong>Ronghao Lin</strong><sup>#</sup>, Aolin Xiong<sup>#</sup>, Qiaolin He, Sijie Mai, Li Huang, Haifeng Hu<sup>*</sup>
-  selected: true
   topics: [continual]
   link:
     paper: https://ieeexplore.ieee.org/document/11241214
@@ -46,7 +45,6 @@
     short: INFFUS
   year: 2024
   authors: <strong>Ronghao Lin</strong>, Haifeng Hu<sup>*</sup>
-  selected: true
   topics: [trustworthy]
   link:
     paper: https://www.sciencedirect.com/science/article/abs/pii/S1566253523005328
@@ -98,7 +96,7 @@
   authors: Sijie Mai, <strong>Ronghao Lin</strong> and Haifeng Hu<sup>*</sup>
   topics: [affective]
   link:
-    paper: #
+    paper: https://ieeexplore.ieee.org/abstract/document/11493959
     code: #
 
 - title: "Prompt-guided Transformer and MLLM Interactive Learning for Text-Based Pedestrian Search"
