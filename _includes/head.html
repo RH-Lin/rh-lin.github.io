@@ -32,7 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,700&display=swap">
-  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+
 
   <!-- Set the theme before first paint to avoid a flash of the wrong palette. -->
   <script>

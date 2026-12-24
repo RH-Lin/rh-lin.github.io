@@ -95,8 +95,3 @@ sitemap.xml robots.txt
 - 访问计数使用不蒜子（仅在 `rh-lin.github.io` 域名下加载，本地预览自动隐藏，避免显示 localhost 共享计数）；访客地图使用 ClustrMaps，以卡片形式放在首页侧栏，可见时延迟加载，无独立页面。
 - Google Scholar 引用数 badge 由 `.github/workflows/google_scholar_crawler.yaml` 每天 08:00 UTC 抓取到 `google-scholar-stats` 分支。配置方式：在仓库 `Settings → Secrets → Actions` 添加 `GOOGLE_SCHOLAR_ID`（Google Scholar 主页 URL 中 `user=` 后的 ID），并把 `Settings → Actions → General → Workflow permissions` 设为 `Read and write permissions`。
 
-## 重构记录
-
-- 移除 Bootstrap 3 Sass / jQuery / Bootstrap JS / Font Awesome CDN / Academicons CDN 与缺失的字体文件，改为自建设计系统与内联 SVG 图标；修复已失效的 `cdn.rawgit.com` Academicons 与 favicon 路径、不存在的 `compress` 布局、Analytics `pagevisit` 拼写。
-- 所有原先被注释或未显示的板块（Research Statement、Teaching、Miscellaneous、News、Pagevisit、Preprint/Survey/Benchmark/Others 分类、组织者/成员/编辑等注释条目）均予保留并可访问。
-- 修正明显拼写错误（`psyhcology`、`Univeristy` / `Univerisy`、`Retrive Augmentated`），不改变任何学术信息或链接。
